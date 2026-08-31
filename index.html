@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASCII MALL - a Doom-like ASCII FPS tech demo</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: 100%; background: #05050a; overflow: hidden;
+    font-family: "DejaVu Sans Mono", "Liberation Mono", Menlo, Consolas, monospace;
+    color: #d7dbe6;
+  }
+  #screen { position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+            image-rendering: pixelated; cursor: crosshair; background: #000; }
+  #overlay {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(ellipse at center, rgba(20,22,40,.86), rgba(3,3,8,.97));
+    z-index: 10; text-align: center; padding: 16px;
+  }
+  .panel { max-width: 780px; width: 100%; border: 1px solid #3a3f55; background: #0b0d16f0;
+           padding: 22px 26px; box-shadow: 0 0 60px #000 inset; }
+  h1 { margin: 0 0 4px; font-size: clamp(20px, 4.4vw, 40px); letter-spacing: .18em; color: #ffd76a;
+       text-shadow: 0 0 18px #ff9c2a55; }
+  h2 { margin: 0 0 18px; font-size: clamp(10px, 1.7vw, 14px); letter-spacing: .34em;
+       color: #7fd8ff; font-weight: normal; }
+  .keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+          gap: 4px 18px; font-size: 12px; text-align: left; margin: 0 auto 18px; max-width: 620px; }
+  .keys div { color: #98a1b8; }
+  .keys b { color: #e8edf7; font-weight: normal; display: inline-block; min-width: 88px;
+            border: 1px solid #39405a; padding: 0 5px; margin-right: 8px; background: #161a28; }
+  #start { font: inherit; font-size: 15px; letter-spacing: .22em; padding: 11px 30px; cursor: pointer;
+           color: #05050a; background: #ffd76a; border: 0; }
+  #start:hover { background: #fff0b8; }
+  .res { margin-top: 16px; font-size: 11px; letter-spacing: .16em; color: #6d7793; }
+  .res button { font: inherit; font-size: 11px; letter-spacing: .16em; margin: 0 3px; padding: 5px 13px;
+                background: #12162a; color: #9fb0d0; border: 1px solid #39405a; cursor: pointer; }
+  .res button.on { background: #2b6cff; color: #fff; border-color: #6f9bff; }
+  .tag { margin-top: 14px; font-size: 10px; color: #4d5570; letter-spacing: .18em; }
+</style>
+</head>
+<body>
+<canvas id="screen"></canvas>
+
+<div id="overlay">
+  <div class="panel">
+    <h1>NORTHGATE ASCII MALL</h1>
+    <h2>A DOOM-LIKE ASCII FIRST-PERSON TECH DEMO</h2>
+    <div class="keys">
+      <div><b>W A S D</b>move / strafe</div>
+      <div><b>MOUSE</b>look around</div>
+      <div><b>SHIFT</b>run</div>
+      <div><b>CLICK / SPACE</b>fire zapper</div>
+      <div><b>R</b>cycle resolution</div>
+      <div><b>TAB</b>mall floorplan</div>
+      <div><b>M</b>toggle mini-map</div>
+      <div><b>F</b>fullscreen</div>
+      <div><b>ESC</b>release mouse</div>
+      <div><b>ENTER</b>restart when dead</div>
+    </div>
+    <button id="start">CLICK TO ENTER THE MALL</button>
+    <div class="res">
+      RENDER RESOLUTION
+      <button id="res-low" class="on">LOW</button>
+      <button id="res-high">HIGH</button>
+      <button id="res-ultra">ULTRA</button>
+    </div>
+    <div class="tag">
+      TWO LEVELS &middot; MOVING ESCALATORS &middot; GRAND STAIRCASE &middot; 15 STORES &middot; FOOD COURT
+    </div>
+  </div>
+</div>
+
+<script src="src/art.js"></script>
+<script src="src/mall.js"></script>
+<script src="src/engine.js"></script>
+<script src="src/game.js"></script>
+<script>boot();</script>
+</body>
+</html>
